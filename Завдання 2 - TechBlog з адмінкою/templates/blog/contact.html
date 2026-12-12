@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Контакти — {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Контакти</h1>
+        <p>Пропозиції, питання чи ідея для статті — пишіть, відповідаємо протягом дня</p>
+    </div>
+</section>
+
+<section class="container section contact">
+    <div class="contact-list">
+        {% for item in contacts %}
+            <div class="card contact-item">
+                <span class="contact-icon"><i class="bi {{ item.icon }}"></i></span>
+                <div>
+                    <h3>{{ item.title }}</h3>
+                    {% if item.link %}
+                        <a href="{{ item.link }}">{{ item.value }}</a>
+                    {% else %}
+                        <p>{{ item.value }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+
+        <div class="socials">
+            {% for social in socials %}
+                <a href="{{ social.link }}" target="_blank" rel="noopener" class="social" title="{{ social.title }}">
+                    <i class="bi {{ social.icon }}"></i>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <figure class="card map">
+        <img src="{% static 'img/office-map.svg' %}" alt="Схема проїзду до офісу {{ site_name }}">
+        <figcaption><i class="bi bi-signpost-split"></i> 5 хвилин пішки від станції метро «Лук'янівська»</figcaption>
+    </figure>
+</section>
+{% endblock %}

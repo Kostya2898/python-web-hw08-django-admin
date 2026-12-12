@@ -1,0 +1,19 @@
+<article class="card article-card {% if article.is_featured %}featured{% endif %}">
+    <div class="article-meta">
+        <div class="tags">
+            {% for tag in article.tags.all %}
+                <a href="{% url 'article_list' %}?tag={{ tag.pk }}" class="tag" style="background: {{ tag.color }}">{{ tag.name }}</a>
+            {% endfor %}
+        </div>
+        {% if article.is_featured %}<span class="star" title="Рекомендована"><i class="bi bi-star-fill"></i></span>{% endif %}
+    </div>
+    <h3><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></h3>
+    <p>{{ article.content|truncatewords:24 }}</p>
+    <div class="article-footer">
+        <span><i class="bi bi-person"></i> {{ article.author.get_full_name|default:article.author.username }}</span>
+        <span class="counters">
+            <span title="Перегляди"><i class="bi bi-eye"></i> {{ article.views }}</span>
+            <span title="Вподобання"><i class="bi bi-heart"></i> {{ article.likes }}</span>
+        </span>
+    </div>
+</article>

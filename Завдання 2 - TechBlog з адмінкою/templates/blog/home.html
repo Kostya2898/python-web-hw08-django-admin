@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-inner">
+        <div>
+            <span class="eyebrow">Блог для розробників</span>
+            <h1>Пишемо про Python, Django і все, що поруч</h1>
+            <p>{{ site_slogan }}. Практичні статті від команди, яка щодня працює з кодом.</p>
+            <div class="hero-actions">
+                <a href="{% url 'article_list' %}" class="btn btn-primary">Читати статті</a>
+                <a href="{% url 'about' %}" class="btn btn-outline">Хто ми</a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><span>{{ articles_count }}</span>статей</div>
+            <div class="stat"><span>{{ authors_count }}</span>автори</div>
+            <div class="stat"><span>{{ tags_count }}</span>тегів</div>
+        </div>
+    </div>
+</section>
+
+{% if featured %}
+<section class="container section">
+    <div class="section-head">
+        <h2><i class="bi bi-star-fill star"></i> Рекомендуємо</h2>
+    </div>
+    <div class="grid">
+        {% for article in featured %}
+            {% include "blog/_article_card.html" %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="container section">
+    <div class="section-head">
+        <h2>Нові статті</h2>
+        <a href="{% url 'article_list' %}" class="link-arrow">Усі статті <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="grid">
+        {% for article in latest %}
+            {% include "blog/_article_card.html" %}
+        {% empty %}
+            <p class="empty">Статей ще немає. Запустіть <code>python manage.py seed</code>.</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% if popular_tags %}
+<section class="container section">
+    <h2>Популярні теги</h2>
+    <div class="topics">
+        {% for tag in popular_tags %}
+            <a href="{% url 'article_list' %}?tag={{ tag.pk }}" class="topic" style="border-left: 4px solid {{ tag.color }}">
+                {{ tag.name }} <span>{{ tag.total }}</span>
+            </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

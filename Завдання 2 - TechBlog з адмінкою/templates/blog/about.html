@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Про нас — {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Про нас</h1>
+        <p>Команда, яка пише {{ site_name }}</p>
+    </div>
+</section>
+
+<section class="container section about-intro">
+    <div>
+        <h2>Наша історія</h2>
+        <p>{{ site_name }} з'явився як особистий блог, куди ми записували рішення задач з роботи, щоб не шукати їх удруге. Згодом до нас приєдналися колеги, і нотатки перетворилися на повноцінні статті.</p>
+        <p>Зараз у блозі опубліковано статей: {{ articles_count }}. Пишемо про Python, Django, фронтенд і DevOps. Ми пишемо для тих, хто вчиться, і для тих, хто вже працює, але хоче розібратися глибше.</p>
+    </div>
+    <div class="values">
+        {% for value in values %}
+            <div class="value">
+                <i class="bi {{ value.icon }}"></i>
+                <div>
+                    <h3>{{ value.title }}</h3>
+                    <p>{{ value.text }}</p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="container section">
+    <h2>Команда</h2>
+    <div class="grid team">
+        {% for member in team %}
+            <div class="card member">
+                <div class="avatar" style="background: {{ member.color }}">{{ member.initials }}</div>
+                <h3>{{ member.name }}</h3>
+                <span class="member-role">{{ member.role }}</span>
+                <p>{{ member.bio }}</p>
+                <div class="member-links">
+                    {% for network, url in member.links.items %}
+                        <a href="{{ url }}" title="{{ network|capfirst }}"><i class="bi bi-{{ network }}"></i></a>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="container section">
+    <div class="cta">
+        <div>
+            <h2>Хочете написати для нас?</h2>
+            <p>Ми відкриті до гостьових статей і завжди раді новим авторам.</p>
+        </div>
+        <a href="{% url 'contact' %}" class="btn btn-light">Зв'язатися з нами</a>
+    </div>
+</section>
+{% endblock %}

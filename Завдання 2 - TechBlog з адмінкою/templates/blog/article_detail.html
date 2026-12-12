@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} — {{ site_name }}{% endblock %}
+
+{% block content %}
+<article class="container article">
+    <a href="{% url 'article_list' %}" class="back"><i class="bi bi-arrow-left"></i> До статей</a>
+    <div class="tags">
+        {% if article.is_featured %}<span class="tag featured-tag"><i class="bi bi-star-fill"></i> Рекомендуємо</span>{% endif %}
+        {% for tag in article.tags.all %}
+            <a href="{% url 'article_list' %}?tag={{ tag.pk }}" class="tag" style="background: {{ tag.color }}">{{ tag.name }}</a>
+        {% endfor %}
+    </div>
+    <h1>{{ article.title }}</h1>
+    <div class="article-info">
+        <span><i class="bi bi-person-circle"></i> {{ article.author.get_full_name|default:article.author.username }}</span>
+        <span><i class="bi bi-calendar3"></i> {{ article.published_at|date:"j E Y, H:i" }}</span>
+        <span><i class="bi bi-clock"></i> {{ article.read_time }} хв читання</span>
+        <span><i class="bi bi-eye"></i> {{ article.views }}</span>
+    </div>
+    <div class="article-body">
+        {{ article.content|linebreaks }}
+    </div>
+    <form method="post" action="{% url 'article_like' article.pk %}" class="like-form">
+        {% csrf_token %}
+        <button type="submit" class="like {% if liked %}liked{% endif %}" {% if liked %}disabled{% endif %}>
+            <i class="bi {% if liked %}bi-heart-fill{% else %}bi-heart{% endif %}"></i>
+            {% if liked %}Вам сподобалось{% else %}Подобається{% endif %} · {{ article.likes }}
+        </button>
+    </form>
+</article>
+
+{% if related %}
+<section class="container section">
+    <h2>Схожі статті</h2>
+    <div class="grid">
+        {% for article in related %}
+            {% include "blog/_article_card.html" %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

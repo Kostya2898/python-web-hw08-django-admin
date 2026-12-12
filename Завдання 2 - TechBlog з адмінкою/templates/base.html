@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ site_name }}{% endblock %}</title>
+    <link rel="icon" href="{% static 'img/logo.svg' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="{% url 'home' %}" class="logo">
+                <img src="{% static 'img/logo.svg' %}" alt="" width="32" height="32">
+                <span>{{ site_name }}</span>
+            </a>
+            {% with current=request.resolver_match.url_name %}
+            <nav class="menu">
+                <a href="{% url 'home' %}" class="menu-link {% if current == 'home' %}active{% endif %}"><i class="bi bi-house"></i> Головна</a>
+                <a href="{% url 'article_list' %}" class="menu-link {% if current == 'article_list' or current == 'article_detail' %}active{% endif %}"><i class="bi bi-journal-text"></i> Статті</a>
+                <a href="{% url 'about' %}" class="menu-link {% if current == 'about' %}active{% endif %}"><i class="bi bi-people"></i> Про нас</a>
+                <a href="{% url 'contact' %}" class="menu-link {% if current == 'contact' %}active{% endif %}"><i class="bi bi-envelope"></i> Контакти</a>
+            </nav>
+            {% endwith %}
+        </div>
+    </header>
+
+    <main class="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div>
+                <strong>{{ site_name }}</strong>
+                <p>{{ site_slogan }}</p>
+            </div>
+            <nav class="footer-links">
+                <a href="{% url 'article_list' %}">Статті</a>
+                <a href="{% url 'about' %}">Про нас</a>
+                <a href="{% url 'contact' %}">Контакти</a>
+            </nav>
+            <p class="copyright">&copy; {{ current_year }} {{ site_name }}</p>
+        </div>
+    </footer>
+</body>
+</html>

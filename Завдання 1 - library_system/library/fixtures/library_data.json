@@ -1,0 +1,20 @@
+[
+  {"model": "library.author", "pk": 1, "fields": {"name": "Ліна Костенко", "country": "Україна", "birth_year": 1930}},
+  {"model": "library.author", "pk": 2, "fields": {"name": "Джордж Орвелл", "country": "Велика Британія", "birth_year": 1903}},
+  {"model": "library.author", "pk": 3, "fields": {"name": "Габріель Гарсія Маркес", "country": "Колумбія", "birth_year": 1927}},
+
+  {"model": "library.book", "pk": 1, "fields": {"title": "Маруся Чурай", "author": 1, "isbn": "9789660378012", "pages": 224, "publication_year": 1979, "is_available": false}},
+  {"model": "library.book", "pk": 2, "fields": {"title": "Записки українського самашедшого", "author": 1, "isbn": "9789663780157", "pages": 416, "publication_year": 2010, "is_available": true}},
+  {"model": "library.book", "pk": 3, "fields": {"title": "1984", "author": 2, "isbn": "9786171260948", "pages": 312, "publication_year": 1949, "is_available": false}},
+  {"model": "library.book", "pk": 4, "fields": {"title": "Колгосп тварин", "author": 2, "isbn": "9789669824473", "pages": 128, "publication_year": 1945, "is_available": true}},
+  {"model": "library.book", "pk": 5, "fields": {"title": "Сто років самотності", "author": 3, "isbn": "9789660399574", "pages": 480, "publication_year": 1967, "is_available": true}},
+
+  {"model": "library.reader", "pk": 1, "fields": {"name": "Олександр Бондаренко", "email": "o.bondarenko@example.com"}},
+  {"model": "library.reader", "pk": 2, "fields": {"name": "Марія Кравчук", "email": "maria.kravchuk@example.com"}},
+  {"model": "library.reader", "pk": 3, "fields": {"name": "Ігор Петренко", "email": "igor.petrenko@example.com"}},
+
+  {"model": "library.loan", "pk": 1, "fields": {"reader": 1, "book": 1, "loan_date": "2026-11-20", "return_date": null}},
+  {"model": "library.loan", "pk": 2, "fields": {"reader": 2, "book": 3, "loan_date": "2026-11-25", "return_date": null}},
+  {"model": "library.loan", "pk": 3, "fields": {"reader": 3, "book": 5, "loan_date": "2026-10-02", "return_date": "2026-10-30"}},
+  {"model": "library.loan", "pk": 4, "fields": {"reader": 1, "book": 4, "loan_date": "2026-09-14", "return_date": "2026-09-28"}}
+]

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Статті — {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>{% if current_tag %}Тег «{{ current_tag.name }}»{% else %}Статті{% endif %}</h1>
+        <p>Знайдено матеріалів: {{ articles|length }}</p>
+    </div>
+</section>
+
+<section class="container section">
+    <div class="toolbar">
+        <div class="filters">
+            <a href="{% url 'article_list' %}?sort={{ sort }}" class="filter {% if not current_tag %}active{% endif %}">Усі</a>
+            {% for tag in tags %}
+                <a href="?tag={{ tag.pk }}&sort={{ sort }}" class="filter {% if current_tag.pk == tag.pk %}active{% endif %}">
+                    <span class="dot" style="background: {{ tag.color }}"></span>{{ tag.name }}
+                </a>
+            {% endfor %}
+        </div>
+        <form method="get" class="sort">
+            {% if current_tag %}<input type="hidden" name="tag" value="{{ current_tag.pk }}">{% endif %}
+            <label>
+                Сортування
+                <select name="sort" onchange="this.form.submit()">
+                    <option value="new" {% if sort == "new" %}selected{% endif %}>Нові</option>
+                    <option value="popular" {% if sort == "popular" %}selected{% endif %}>Популярні</option>
+                    <option value="liked" {% if sort == "liked" %}selected{% endif %}>Найбільше вподобань</option>
+                </select>
+            </label>
+        </form>
+    </div>
+
+    <div class="grid">
+        {% for article in articles %}
+            {% include "blog/_article_card.html" %}
+        {% empty %}
+            <p class="empty">З цим тегом поки немає статей.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
